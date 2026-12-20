@@ -6,7 +6,7 @@ namespace PacketLinkingManager.Model
 {
     public class Library
     {
-        public int ID { get;}
+        public int ID { get; private set; }
         public string Name { get; private set; }
         public string Description { get; private set; }
 

@@ -16,7 +16,7 @@ namespace PacketLinkingManager.Model
             Dynamic,
             Static
         }
-        public int ID { get; }
+        public int ID { get; private set; }
         public Package Package{ get; private set; }
         public string Number { get; private set; }//exact version (e. g. 3.1.0) 
         public string Compiler { get; private set; }//(e. g. Visual Studio 17)
