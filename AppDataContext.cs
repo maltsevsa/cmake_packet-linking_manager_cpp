@@ -9,7 +9,7 @@ namespace PacketLinkingManager
 {
     internal class AppDataContext : DbContext
     {
-        public static string TEST;
+        //delete commit
         public static readonly string DBPath = Path.Combine(AppContext.BaseDirectory, "PLmanager.db");
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
