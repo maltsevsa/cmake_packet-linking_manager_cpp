@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
+
 namespace PacketLinkingManager.Model
 {
     public class Project
@@ -14,6 +15,8 @@ namespace PacketLinkingManager.Model
         public string DirectoryPath{ get; private set; }
         public string SourcePath{ get; private set; }
         public string HeaderPath{ get; private set; }
+        public string Platform { get; private set; }
+        public Version.Bit Bitness { get; private set; }
         public List<Library>? Dependencies { get; private set; }
 
     }
