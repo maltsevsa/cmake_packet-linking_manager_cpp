@@ -23,6 +23,8 @@ namespace PacketLinkingManager
         public DbSet<LibraryFilename> Filenames => Set<LibraryFilename>();
         public DbSet<Package> Packages => Set<Package>();
         public DbSet<ChangeLog> ChangeLogs => Set<ChangeLog>();
+        public DbSet<Compiler> Compilers => Set<Compiler>();
+        public DbSet<Platform> Platforms => Set<Platform>();
         public DbSet<Model.Version> Versions => Set<Model.Version>();
     }
 }
