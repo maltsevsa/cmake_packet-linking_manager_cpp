@@ -63,7 +63,15 @@ namespace PacketLinkingManager.View.DesignViewModel
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Bitness)));
             }
         } = new (){ Value = Bit.Types._32bit };
-        
+        public DateTime CreationTime { get; private set; } = DateTime.Now;
+        public DateTime LatestChange
+        {
+            get; set
+            {
+                field = value;
+                PropertyChanged?.Invoke(this, new(nameof(LatestChange)));
+            }
+        }
         public Project()
         {
 
