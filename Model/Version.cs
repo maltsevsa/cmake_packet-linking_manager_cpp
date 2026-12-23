@@ -19,8 +19,8 @@ namespace PacketLinkingManager.Model
         public int ID { get; private set; }
         public Package Package{ get; private set; }
         public string Number { get; private set; }//exact version (e. g. 3.1.0) 
-        public List<Compiler> CompilerCompatabilities { get; private set; }//(e. g. Visual Studio 17)
-        public List<Platform>? PlatformCompatabilities { get; private set; }//target OS (e. g. Windows)
+        public Compiler Compiler { get; private set; }//(e. g. Visual Studio 17)
+        public Platform? Platform { get; private set; }//target OS (e. g. Windows)
         public Bit Bitness { get; private set; }
         public LinkType Type { get; private set; }
         

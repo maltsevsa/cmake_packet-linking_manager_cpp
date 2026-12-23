@@ -46,12 +46,7 @@ namespace PacketLinkingManager.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("VersionID")
-                        .HasColumnType("INTEGER");
-
                     b.HasKey("ID");
-
-                    b.HasIndex("VersionID");
 
                     b.ToTable("Compilers");
                 });
@@ -142,12 +137,7 @@ namespace PacketLinkingManager.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("VersionID")
-                        .HasColumnType("INTEGER");
-
                     b.HasKey("ID");
-
-                    b.HasIndex("VersionID");
 
                     b.ToTable("Platforms");
                 });
@@ -202,6 +192,9 @@ namespace PacketLinkingManager.Migrations
                     b.Property<byte>("Bitness")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("CompilerID")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int?>("LibraryID")
                         .HasColumnType("INTEGER");
 
@@ -212,6 +205,9 @@ namespace PacketLinkingManager.Migrations
                     b.Property<int>("PackageID")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("PlatformID")
+                        .HasColumnType("INTEGER");
+
                     b.Property<byte>("Type")
                         .HasColumnType("INTEGER");
 
@@ -220,9 +216,13 @@ namespace PacketLinkingManager.Migrations
 
                     b.HasKey("ID");
 
+                    b.HasIndex("CompilerID");
+
                     b.HasIndex("LibraryID");
 
                     b.HasIndex("PackageID");
+
+                    b.HasIndex("PlatformID");
 
                     b.HasIndex("VersionID");
 
@@ -238,13 +238,6 @@ namespace PacketLinkingManager.Migrations
                         .IsRequired();
 
                     b.Navigation("Project");
-                });
-
-            modelBuilder.Entity("PacketLinkingManager.Model.Compiler", b =>
-                {
-                    b.HasOne("PacketLinkingManager.Model.Version", null)
-                        .WithMany("CompilerCompatabilities")
-                        .HasForeignKey("VersionID");
                 });
 
             modelBuilder.Entity("PacketLinkingManager.Model.Library", b =>
@@ -269,15 +262,14 @@ namespace PacketLinkingManager.Migrations
                         .HasForeignKey("VersionID");
                 });
 
-            modelBuilder.Entity("PacketLinkingManager.Model.Platform", b =>
-                {
-                    b.HasOne("PacketLinkingManager.Model.Version", null)
-                        .WithMany("PlatformCompatabilities")
-                        .HasForeignKey("VersionID");
-                });
-
             modelBuilder.Entity("PacketLinkingManager.Model.Version", b =>
                 {
+                    b.HasOne("PacketLinkingManager.Model.Compiler", "Compiler")
+                        .WithMany()
+                        .HasForeignKey("CompilerID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("PacketLinkingManager.Model.Library", null)
                         .WithMany("Versions")
                         .HasForeignKey("LibraryID");
@@ -288,11 +280,19 @@ namespace PacketLinkingManager.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("PacketLinkingManager.Model.Platform", "Platform")
+                        .WithMany()
+                        .HasForeignKey("PlatformID");
+
                     b.HasOne("PacketLinkingManager.Model.Version", null)
                         .WithMany("Dependencies")
                         .HasForeignKey("VersionID");
 
+                    b.Navigation("Compiler");
+
                     b.Navigation("Package");
+
+                    b.Navigation("Platform");
                 });
 
             modelBuilder.Entity("PacketLinkingManager.Model.Library", b =>
@@ -314,13 +314,9 @@ namespace PacketLinkingManager.Migrations
 
             modelBuilder.Entity("PacketLinkingManager.Model.Version", b =>
                 {
-                    b.Navigation("CompilerCompatabilities");
-
                     b.Navigation("Dependencies");
 
                     b.Navigation("Files");
-
-                    b.Navigation("PlatformCompatabilities");
                 });
 #pragma warning restore 612, 618
         }
