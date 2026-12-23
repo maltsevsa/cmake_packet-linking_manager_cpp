@@ -14,8 +14,9 @@
 
     <DockPanel>
         <Border BorderThickness="4">
-            <StackPanel DockPanel.Dock="Left">
-                <ListBox ItemsSource="{Binding ProjectsList}" SelectedItem="{Binding SelectedProject}">
+            <DockPanel DockPanel.Dock="Left">
+                <ScrollViewer FlowDirection="RightToLeft">
+                <ListBox ItemsSource="{Binding ProjectsList}" SelectedItem="{Binding SelectedProject}" FlowDirection="LeftToRight" >
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <StackPanel>
@@ -28,10 +29,11 @@
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-            </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
         </Border>
         <Border DockPanel.Dock="Left" BorderThickness="4">
-            <ContentControl Content="{Binding SelectedProject}">
+            <ContentControl Content="{Binding Project}">
                 <ContentControl.ContentTemplate >
                     <DataTemplate>
                         <WrapPanel Orientation="Horizontal">
@@ -59,6 +61,12 @@
                                     {x:Type UserControl}}}"
                                     Text="Платформа"
                                     SelectedItem="{Binding Bitness}" />
+                                <ComboBox Width="100"
+                                    ItemsSource="{Binding Path=DataContext.Compilers,RelativeSource=
+                                    {RelativeSource AncestorType=
+                                    {x:Type UserControl}}}"
+                                    Text="Платформа"
+                                    SelectedItem="{Binding Compiler}" />
                                 </WrapPanel>
                                 <WrapPanel Orientation="Horizontal" Margin="0 4">
                                     <Button Content ="Добавить новый"/>
@@ -72,11 +80,12 @@
                 </ContentControl.ContentTemplate>
             </ContentControl>
         </Border>
+        
         <StackPanel DockPanel.Dock="Top">
 
             <ListBox ItemsSource="{Binding Dependencies}">
                 <ListBox.ItemTemplate>
-                    <HierarchicalDataTemplate DataType="{x:Type viewmodel:Version}" ItemsSource="{Binding Dependencies}">
+                    <HierarchicalDataTemplate DataType="{x:Type viewmodel:Library}" ItemsSource="{Binding Dependencies}">
                         
                     </HierarchicalDataTemplate>
                 </ListBox.ItemTemplate>

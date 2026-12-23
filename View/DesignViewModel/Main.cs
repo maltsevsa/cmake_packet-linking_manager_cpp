@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Text;
 using System.Linq;
+using System.Windows.Markup;
 namespace PacketLinkingManager.View.DesignViewModel
 {
     public class Main : INotifyPropertyChanged
@@ -24,22 +25,27 @@ namespace PacketLinkingManager.View.DesignViewModel
             ,new("Test")
             ,new("Test")
         };
-        public static List<string> Platforms { get;
-        } = ["Windows", "Linux", "MacOS"];
+        public static List<Platform> Platforms { get;
+        } = [new("Windows"), new("Linux"), new("MacOS")];
+        public static List<Compiler> Compilers{ get;
+        } = [new("GCC"), new("Clang"), new("Visual Studio")];
         public static List<Bit> Bitnesses { get;
         } = [new() { Value=Bit.Types._32bit}, new() { Value = Bit.Types._64bit }];
 
-        private Project _tempProject = new() { Name = "Новый проект" };
+        public Project Project { get; set
+            {
+                field = value;
+                PropertyChanged?.Invoke(this, new(nameof(Project)));
+            }
+        } = new() { Name = "Новый проект" };
         public Project? SelectedProject
         {
-            get
-            {
-                if (field == null) return _tempProject;
-                return field;
-            }
+            get;
             set
             {
                 field = value;
+                if(field != null)
+                Project = (Project)field.Clone();
                 PropertyChanged?.Invoke(this,new(nameof(SelectedProject)));
             }
         } = null;

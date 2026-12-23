@@ -6,7 +6,7 @@ using System.Text;
 
 namespace PacketLinkingManager.View.DesignViewModel
 {
-    public class Project : INotifyPropertyChanged
+    public class Project : INotifyPropertyChanged, ICloneable
     {
         public string Name{ get; set
             {
@@ -47,14 +47,21 @@ namespace PacketLinkingManager.View.DesignViewModel
         } = "";
         
         
-        public string Platform
+        public Compiler Compiler {
+            get; set 
+            {
+                field = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HeaderPath)));
+            }
+        }
+        public Platform Platform
         {
             get; set
             {
                 field = value;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HeaderPath)));
             }
-        } = "";
+        }
         public Bit Bitness
         {
             get; set
@@ -85,5 +92,11 @@ namespace PacketLinkingManager.View.DesignViewModel
             HeaderPath = "TESTPATH";
         }
         public event PropertyChangedEventHandler? PropertyChanged;
+        public List<Library>? Dependencies { get; set; }
+        public List<Library>? Libraries { get; set; }
+        public object Clone()
+        {
+            return MemberwiseClone();
+        }
     }
 }
