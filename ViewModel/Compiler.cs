@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace PacketLinkingManager.View.DesignViewModel
+namespace PacketLinkingManager.ViewModel
 {
     public class Compiler
     {

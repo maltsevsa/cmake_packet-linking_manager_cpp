@@ -4,7 +4,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Text;
 
-namespace PacketLinkingManager.View.DesignViewModel
+namespace PacketLinkingManager.ViewModel
 {
     public class Project : INotifyPropertyChanged, ICloneable
     {

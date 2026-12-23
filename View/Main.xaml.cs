@@ -21,7 +21,7 @@ namespace PacketLinkingManager.View
         public Main()
         {
             InitializeComponent();
-            DataContext = new DesignViewModel.Main();
+            DataContext = new ViewModel.Main();
         }
     }
 }

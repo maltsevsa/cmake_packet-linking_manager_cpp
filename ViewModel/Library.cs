@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace PacketLinkingManager.View.DesignViewModel
+namespace PacketLinkingManager.ViewModel
 {
     public class Library
     {
