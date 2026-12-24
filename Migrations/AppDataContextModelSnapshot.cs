@@ -68,14 +68,9 @@ namespace PacketLinkingManager.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("ProjectID")
-                        .HasColumnType("INTEGER");
-
                     b.HasKey("ID");
 
                     b.HasIndex("LibraryID");
-
-                    b.HasIndex("ProjectID");
 
                     b.ToTable("Libraries");
                 });
@@ -208,6 +203,9 @@ namespace PacketLinkingManager.Migrations
                     b.Property<int?>("PlatformID")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("ProjectID")
+                        .HasColumnType("INTEGER");
+
                     b.Property<byte>("Type")
                         .HasColumnType("INTEGER");
 
@@ -223,6 +221,8 @@ namespace PacketLinkingManager.Migrations
                     b.HasIndex("PackageID");
 
                     b.HasIndex("PlatformID");
+
+                    b.HasIndex("ProjectID");
 
                     b.HasIndex("VersionID");
 
@@ -245,10 +245,6 @@ namespace PacketLinkingManager.Migrations
                     b.HasOne("PacketLinkingManager.Model.Library", null)
                         .WithMany("Bindings")
                         .HasForeignKey("LibraryID");
-
-                    b.HasOne("PacketLinkingManager.Model.Project", null)
-                        .WithMany("Dependencies")
-                        .HasForeignKey("ProjectID");
                 });
 
             modelBuilder.Entity("PacketLinkingManager.Model.LibraryFilename", b =>
@@ -285,6 +281,10 @@ namespace PacketLinkingManager.Migrations
                     b.HasOne("PacketLinkingManager.Model.Platform", "Platform")
                         .WithMany()
                         .HasForeignKey("PlatformID");
+
+                    b.HasOne("PacketLinkingManager.Model.Project", null)
+                        .WithMany("Dependencies")
+                        .HasForeignKey("ProjectID");
 
                     b.HasOne("PacketLinkingManager.Model.Version", null)
                         .WithMany("Dependencies")

@@ -17,7 +17,7 @@ namespace PacketLinkingManager.Model
         public string HeaderPath{ get; private set; }
         public string Platform { get; private set; }
         public Version.Bit Bitness { get; private set; }
-        public List<Library>? Dependencies { get; private set; }
+        public List<Version>? Dependencies { get; private set; }
         public DateTime CreationTime { get; private set; } = DateTime.Now;
 
     }
