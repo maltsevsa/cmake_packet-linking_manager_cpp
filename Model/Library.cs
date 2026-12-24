@@ -11,7 +11,7 @@ namespace PacketLinkingManager.Model
         public string Description { get; private set; }
 
         public List<Library> Bindings { get; private set; }
-        public List<Model.Version> Versions { get; private set; }
+        
 
     }
 }

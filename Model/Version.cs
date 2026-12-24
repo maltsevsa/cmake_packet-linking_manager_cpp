@@ -23,7 +23,7 @@ namespace PacketLinkingManager.Model
         public Platform? Platform { get; private set; }//target OS (e. g. Windows)
         public Bit Bitness { get; private set; }
         public LinkType Type { get; private set; }
-        
+        public Library Library { get; private set; }
         public List<Version> Dependencies { get; private set; }
         public List<LibraryFilename> Files { get; private set; }//files used within version (all by default)
     }

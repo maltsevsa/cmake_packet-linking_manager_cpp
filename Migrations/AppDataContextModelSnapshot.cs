@@ -195,7 +195,7 @@ namespace PacketLinkingManager.Migrations
                     b.Property<int>("CompilerID")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("LibraryID")
+                    b.Property<int>("LibraryID")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Number")
@@ -270,9 +270,11 @@ namespace PacketLinkingManager.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("PacketLinkingManager.Model.Library", null)
-                        .WithMany("Versions")
-                        .HasForeignKey("LibraryID");
+                    b.HasOne("PacketLinkingManager.Model.Library", "Library")
+                        .WithMany()
+                        .HasForeignKey("LibraryID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("PacketLinkingManager.Model.Package", "Package")
                         .WithMany()
@@ -290,6 +292,8 @@ namespace PacketLinkingManager.Migrations
 
                     b.Navigation("Compiler");
 
+                    b.Navigation("Library");
+
                     b.Navigation("Package");
 
                     b.Navigation("Platform");
@@ -298,8 +302,6 @@ namespace PacketLinkingManager.Migrations
             modelBuilder.Entity("PacketLinkingManager.Model.Library", b =>
                 {
                     b.Navigation("Bindings");
-
-                    b.Navigation("Versions");
                 });
 
             modelBuilder.Entity("PacketLinkingManager.Model.Package", b =>
