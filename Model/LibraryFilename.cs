@@ -15,10 +15,10 @@ namespace PacketLinkingManager.Model
             h,
             hpp
         }
-        public string Name { get; private set; }//имя без расширения
-        public Extension FileExtension { get; private set; }
-        public string FullName { get;}
-        public string PackageDirectory { get; private set; }// directory which contains respective file (e. g. /bin, /lib, /include) within package
-        public int ID { get; private set; }
+        public string Name { get; set; }//имя без расширения
+        public Extension FileExtension { get; set; }
+        
+        public string PackageDirectory { get; set; }// directory which contains respective file (e. g. /bin, /lib, /include) within package
+        public int ID { get; set; }
     }
 }

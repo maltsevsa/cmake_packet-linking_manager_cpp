@@ -18,10 +18,10 @@ namespace PacketLinkingManager.View
     /// </summary>
     public partial class Main : UserControl
     {
-        public Main()
+        public Main(AppDataContext db)
         {
             InitializeComponent();
-            DataContext = new ViewModel.Main();
+            DataContext = new ViewModel.Main(db);
         }
     }
 }

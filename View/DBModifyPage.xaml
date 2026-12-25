@@ -1,0 +1,37 @@
+﻿<UserControl x:Class="PacketLinkingManager.View.DBModifyPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PacketLinkingManager.View"
+             xmlns:viewmodel="clr-namespace:PacketLinkingManager.ViewModel"
+             
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             d:Background="AntiqueWhite">
+    <Grid >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <TabControl >
+
+            <TabControl.Items >
+                <TabItem Header="Files">
+                    <DataGrid ItemsSource="{Binding Filenames}"  CanUserAddRows="True" AutoGeneratingColumn="DataGrid_AutoGeneratingColumn" SelectedItem="{Binding SelectedRow}">
+                        <DataGrid.InputBindings>
+                            <KeyBinding Key="Delete" Command="{Binding DeleteCommand}"/>
+                        </DataGrid.InputBindings>
+                    </DataGrid>
+                </TabItem>
+                <TabItem Header="Packages">
+                    <DataGrid ItemsSource="{Binding Packages}"  CanUserAddRows="True" AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"/>
+                </TabItem>
+                
+            </TabControl.Items>
+        </TabControl>
+        <StackPanel Grid.Column="1">
+            <Button Content="Обновить" Command="{Binding UpdateDatabaseCommand}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -5,11 +5,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PacketLinkingManager"
         mc:Ignorable="d"
-        xmlns:view="clr-namespace:PacketLinkingManager.View"
+        d:DataContext="{d:DesignInstance local:MainWindow, IsDesignTimeCreatable=True}"
         Title="MainWindow" Height="450" Width="800">
     
     <Grid>
-        <view:Main/>
+        <TabControl>
+            <TabItem Content="{Binding Main}" Header="Менеджер проектов"/>
+
+            <TabItem Content ="{Binding DBModify}" Header="Редактор базы данных"/>
+        </TabControl>
     </Grid>
     
 </Window>

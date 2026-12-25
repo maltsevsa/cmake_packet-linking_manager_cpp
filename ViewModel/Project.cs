@@ -92,8 +92,7 @@ namespace PacketLinkingManager.ViewModel
             HeaderPath = "TESTPATH";
         }
         public event PropertyChangedEventHandler? PropertyChanged;
-        public List<Library>? Dependencies { get; set; }
-        public List<Library>? Libraries { get; set; }
+        public List<Version>? Dependencies { get; set; }
         public object Clone()
         {
             return MemberwiseClone();

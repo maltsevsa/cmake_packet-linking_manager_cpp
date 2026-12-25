@@ -7,7 +7,7 @@ using System.Text;
 
 namespace PacketLinkingManager
 {
-    internal class AppDataContext : DbContext
+    public class AppDataContext : DbContext
     {
         //delete commit
         public static readonly string DBPath = Path.Combine(AppContext.BaseDirectory, "PLmanager.db");
